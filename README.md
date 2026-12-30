@@ -1,31 +1,152 @@
 # Rasyidf Localization
 ![Nuget](https://img.shields.io/nuget/dt/Rasyidf.Localization)
 
-Fast and simple localization framework for wpf. allow dynamic loading and multiple language pack.
+Localization for .NET desktop apps: Avalonia, WinUI 3, Windows Forms and WPF. Texts live in one file for each language, and
+[Toucan](https://github.com/rasyidf/Toucan) can edit them.
 
-| Package | For |
-| --- | --- |
-| `Rasyidf.Localization.Wpf` | WPF. This page is about it. Until 0.5.3 its name was `Rasyidf.Localization` |
-| `Rasyidf.Localization.Avalonia` | Avalonia |
-| `Rasyidf.Localization.WinUI` | WinUI 3 |
-| `Rasyidf.Localization.WinForms` | Windows Forms |
-| `Rasyidf.Localization.Core` | Everything else, and what the three above are built on |
+| Package | For | Texts |
+| --- | --- | --- |
+| `Rasyidf.Localization.Avalonia` | [Avalonia](#avalonia) | By key: `common.actions.copy` |
+| `Rasyidf.Localization.WinUI` | [WinUI 3](#winui-3) | By key |
+| `Rasyidf.Localization.WinForms` | [Windows Forms](#windows-forms) | By key |
+| `Rasyidf.Localization.Core` | Other .NET apps, and what the three above are built on | By key |
+| `Rasyidf.Localization.Wpf` | [WPF](#wpf). Until 0.5.3 its name was `Rasyidf.Localization` | By `Uid` and `Vid` |
 
-The last four use texts by key instead of `Uid` and `Vid`. They have [a page of their own](src/README.md). An app uses either them or
-the WPF package, not both.
+An app uses either the WPF package or the others, not both. All of them need .NET 10.
 
-## Getting Started
+> The packages with these names are not on NuGet yet. Until then, clone this repository beside your app and reference the project:
+>
+> ```sh
+> dotnet add reference ../Rasyidf.Localization/src/Rasyidf.Localization.Avalonia/Rasyidf.Localization.Avalonia.csproj
+> ```
 
-### Installation
-Version 0.6 needs .NET 10 on Windows. For .NET Framework 4.8, stay on 0.5.3.
+## Avalonia, WinUI 3 and Windows Forms
 
-To use this framework. add nuget package:
+### 1. Add the languages
 
-```powershell
-Install-Package Rasyidf.Localization.Wpf
+Make a folder `Locales` with one JSON file for each language: `Strings.en-US.json`, `Strings.de-DE.json` and so on. The parts of a
+key are nested objects:
+
+```json
+{
+  "common": {
+    "actions": { "copy": "Copy" },
+    "count": { "files_one": "{0:N0} file", "files_other": "{0:N0} files" }
+  }
+}
 ```
 
-Then register the the services on App.cs
+English (`en-US`) must have all texts. What another language misses shows in English.
+
+Build the files into the app, in its `.csproj`:
+
+```xml
+<ItemGroup>
+  <EmbeddedResource Include="Locales/*.json" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+</ItemGroup>
+```
+
+### 2. Translate them with Toucan
+
+[Toucan](https://github.com/rasyidf/Toucan) is a free translation editor for Windows, macOS and Linux. Choose **File → Open Folder**
+and open `Locales`. It shows the languages together and warns about missing texts. Its list has the name of the files in front of each
+key, such as `Strings.common.actions.copy`. Leave out `Strings.` in your code. There is more in its
+[user guide](https://github.com/rasyidf/Toucan/blob/main/docs/user-guide.md).
+
+### 3. Show the texts
+
+#### Avalonia
+
+Choose the language in `Program.cs`, before the app starts:
+
+```csharp
+using Rasyidf.Localization;
+
+public static void Main(string[] args)
+{
+    LocalizationService.Current.Register(typeof(Program).Assembly);
+    LocalizationService.Current.Use(null); // the language of the system, or for example "de-DE"
+    BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+}
+```
+
+Then use the keys in XAML:
+
+```xml
+<Window xmlns:l="using:Rasyidf.Localization">
+  <Button Content="{l:Tr common.actions.copy}" />
+</Window>
+```
+
+#### WinUI 3
+
+Choose the language in `App.xaml.cs`:
+
+```csharp
+using Rasyidf.Localization;
+
+public App()
+{
+    LocalizationService.Current.Register(typeof(App).Assembly);
+    LocalizationService.Current.Use(null); // the language of the system, or for example "de-DE"
+    InitializeComponent();
+}
+```
+
+Then use the keys in XAML. WinUI needs the `Key=`, and the namespace ends in `WinUI`:
+
+```xml
+<Window xmlns:l="using:Rasyidf.Localization.WinUI">
+  <Button Content="{l:Tr Key=common.actions.copy}" />
+</Window>
+```
+
+#### Windows Forms
+
+Choose the language in `Program.cs`:
+
+```csharp
+using Rasyidf.Localization;
+
+[STAThread]
+static void Main()
+{
+    ApplicationConfiguration.Initialize();
+    LocalizationService.Current.Register(typeof(Program).Assembly);
+    LocalizationService.Current.Use(null); // the language of the system, or for example "de-DE"
+    Application.Run(new MainForm());
+}
+```
+
+Then drop a `LocalizationProvider` on the form in the designer and fill in **TextKey** for each control and menu item. Or do it in
+code, after `InitializeComponent()`:
+
+```csharp
+using Rasyidf.Localization.WinForms;
+
+var texts = new LocalizationProvider();
+texts.SetTextKey(copyButton, "common.actions.copy");
+```
+
+After choosing another language, `texts.Refresh()` shows the texts again.
+
+#### In C#, everywhere
+
+```csharp
+Tr.Get("common.actions.copy");
+Tr.Count("common.count.files", 3); // files_one or files_other. A language without a singular only needs files_other
+```
+
+In Avalonia and WinUI, windows that are already open keep their language until they are opened again.
+
+## WPF
+
+### Installation
+
+Version 0.6 needs .NET 10. For .NET Framework 4.8, stay on 0.5.3, which is on NuGet as `Rasyidf.Localization`.
+
+Reference `src/Rasyidf.Localization.Wpf/Rasyidf.Localization.Wpf.csproj` as shown at the top. Then set the folder with the languages
+in `App.xaml.cs`:
 
 ```csharp
     public partial class App : Application
@@ -41,7 +162,7 @@ Then register the the services on App.cs
 
 ### Usage
 
-after installing and loading th assembly, add namespace in the xaml 
+Add the namespace in XAML:
 ``` xml
 xmlns:rf="https://rasyidf.github.io/Rasyidf.Localization"
 ```
@@ -87,7 +208,7 @@ MessageBox.Show("511,Text".Localize("Default Message"),("511,Header").Localize("
 
 The Language Pack can be XML or JSON like below, put in the language folder:
 
-> Version 0.5 support some additional metadata (AppId, Author, Type, Version) planned for future version.
+> The steps for Toucan above are for the packages with keys, not for these files. Version 0.5 support some additional metadata (AppId, Author, Type, Version) planned for future version.
 
 
 #### XML Language Pack
@@ -131,10 +252,10 @@ The Language Pack can be XML or JSON like below, put in the language folder:
   "Author": "Rasyid",
   "Languages": [
     {
-      "CultureId": "en-US"  
+      "EnglishName": "English", "CultureName": "English", "Culture": "en-US"
     },
     {
-      "CultureId": "de-DE" 
+      "EnglishName": "German", "CultureName": "Deutsch", "Culture": "de-DE"
     }
   ],
 
@@ -158,7 +279,10 @@ All Done :)
 
 ## What is new
 
-0.6.0
+1.0.0-alpha
+* New packages with texts by key: Core, Avalonia, WinUI and WinForms.
+
+0.6.0, WPF
 * Moved from .NET Framework 4.8 to .NET 10.
 * The package and the assembly are now named Rasyidf.Localization.Wpf. Namespaces stay the same.
 * Fixed texts with bound values, which always failed, and a bound Uid that did not follow its value.
