@@ -12,10 +12,9 @@ namespace Rasyidf.Localization
     {
         #region Fields
 
-        private string _uid;
+        private readonly string _uid;
         private readonly string _vid;
         private readonly object _defaultValue;
-        private bool _isStaticUid;
 
         #endregion Fields
 
@@ -26,7 +25,6 @@ namespace Rasyidf.Localization
             _uid = uid;
             _vid = vid;
             _defaultValue = defaultValue;
-            _isStaticUid = true;
         }
 
         #endregion Initialization
@@ -58,11 +56,6 @@ namespace Rasyidf.Localization
                 throw new ArgumentNullException(nameof(targetType));
             }
 
-            if (parameter is null)
-            {
-                throw new ArgumentNullException(nameof(parameter));
-            }
-
             if (culture is null)
             {
                 throw new ArgumentNullException(nameof(culture));
@@ -70,19 +63,13 @@ namespace Rasyidf.Localization
 
             try
             {
-                var parametersCount = _isStaticUid ? values.Length - 1 : values.Length - 2;
-                if (string.IsNullOrEmpty(_uid))
-                {
-                    if (values[1] == null)
-                    {
-                        throw new ArgumentNullException(nameof(values));
-                    }
-                    _isStaticUid = false;
-                    _uid = values[1].ToString();
-                    --parametersCount;
-                }
+                // The first value is the language pack. Without a Uid of its own, the text takes it from the second one,
+                // which can change, so it is read each time.
+                var hasUid = !string.IsNullOrEmpty(_uid);
+                var uid = hasUid ? _uid : values[1]?.ToString();
+                var parametersCount = values.Length - (hasUid ? 1 : 2);
                 LocalizationDictionary dictionary = ResolveDictionary();
-                var translatedObject = dictionary.Translate(_uid, _vid, _defaultValue, targetType);
+                var translatedObject = dictionary.Translate(uid, _vid, _defaultValue, targetType);
 
                 if (translatedObject == null || parametersCount == 0) return translatedObject;
 

@@ -3,8 +3,16 @@
 
 Fast and simple localization framework for wpf. allow dynamic loading and multiple language pack.
 
-> **Avalonia:** this branch also has a version for Avalonia, in [src](src/README.md). The rest of this page is
-> about the WPF version.
+| Package | For |
+| --- | --- |
+| `Rasyidf.Localization.Wpf` | WPF. This page is about it. Until 0.5.3 its name was `Rasyidf.Localization` |
+| `Rasyidf.Localization.Avalonia` | Avalonia |
+| `Rasyidf.Localization.WinUI` | WinUI 3 |
+| `Rasyidf.Localization.WinForms` | Windows Forms |
+| `Rasyidf.Localization.Core` | Everything else, and what the three above are built on |
+
+The last four use texts by key instead of `Uid` and `Vid`. They have [a page of their own](src/README.md). An app uses either them or
+the WPF package, not both.
 
 ## Getting Started
 
@@ -14,7 +22,7 @@ Version 0.6 needs .NET 10 on Windows. For .NET Framework 4.8, stay on 0.5.3.
 To use this framework. add nuget package:
 
 ```powershell
-Install-Package Rasyidf.Localization
+Install-Package Rasyidf.Localization.Wpf
 ```
 
 Then register the the services on App.cs
@@ -152,6 +160,8 @@ All Done :)
 
 0.6.0
 * Moved from .NET Framework 4.8 to .NET 10.
+* The package and the assembly are now named Rasyidf.Localization.Wpf. Namespaces stay the same.
+* Fixed texts with bound values, which always failed, and a bound Uid that did not follow its value.
 
 0.5.3
 * Add Localized String - thanks to [SKProCH](https://github.com/SKProCH)

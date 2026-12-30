@@ -2,10 +2,11 @@
   <!-- The part of Rasyidf.Localization for XAML. -->
   <PropertyGroup>
     <RootNamespace>Rasyidf.Localization</RootNamespace>
+    <Description>Texts by key for Avalonia, with {l:Tr} in XAML</Description>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" />
-    <ProjectReference Include="../Rasyidf.Localization/Rasyidf.Localization.csproj" />
+    <ProjectReference Include="../Rasyidf.Localization.Core/Rasyidf.Localization.Core.csproj" />
   </ItemGroup>
 </Project>

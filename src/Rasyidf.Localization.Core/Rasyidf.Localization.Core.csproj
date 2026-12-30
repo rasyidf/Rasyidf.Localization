@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The library of the same name for WPF, moved to current .NET. This part has no user interface. -->
   <PropertyGroup>
+    <RootNamespace>Rasyidf.Localization</RootNamespace>
+    <Description>Texts by key from one JSON file for each language, without reflection</Description>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 </Project>

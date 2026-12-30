@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The part of Rasyidf.Localization for WinUI 3. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <!-- Lets macOS and Linux build it. It only runs on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Description>Texts by key for WinUI 3, with {l:Tr} in XAML</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- It has no XAML files of its own, so it does not need the build steps, which only run on Windows. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" ExcludeAssets="build;buildTransitive" PrivateAssets="none" />
+    <ProjectReference Include="../Rasyidf.Localization.Core/Rasyidf.Localization.Core.csproj" />
+  </ItemGroup>
+</Project>

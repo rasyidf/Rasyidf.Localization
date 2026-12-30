@@ -1,13 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup> 
-      <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Rasyidf.Localization</RootNamespace>
+    <!-- Older code than the rest of src, so it does not follow the settings there. -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <UseWPF>true</UseWPF>
     <!-- Lets macOS and Linux build it. It only runs on Windows. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationIcon /> 
     <OutputType>Library</OutputType> 
     <StartupObject />
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild> 
     <Platforms>AnyCPU;x64;x86</Platforms>
   </PropertyGroup>
   <!-- Nuget -->

@@ -18,7 +18,7 @@ steps:
     version: '10.0.x'
 
 - script: dotnet build Rasyidf.Localization.sln -c $(buildConfiguration)
-  displayName: Build the WPF version
+  displayName: Build
 
-- script: dotnet test Rasyidf.Localization.Avalonia.slnx -c $(buildConfiguration)
-  displayName: Test the version for Avalonia
+- script: dotnet test Rasyidf.Localization.sln -c $(buildConfiguration) --no-build
+  displayName: Test

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the parts of the WPF version that need no window, with stand-ins for WPF, so the tests run on every system. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="System.IO.Packaging" Version="10.0.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <Compile Include="../../src/Rasyidf.Localization.Wpf/**/*.cs" Exclude="../../src/Rasyidf.Localization.Wpf/obj/**;../../src/Rasyidf.Localization.Wpf/bin/**;../../src/Rasyidf.Localization.Wpf/LocalizationExtension.cs;../../src/Rasyidf.Localization.Wpf/Properties/*" LinkBase="Wpf" />
+    <Content Include="../../Demo.WPF/Assets/*" LinkBase="Assets" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

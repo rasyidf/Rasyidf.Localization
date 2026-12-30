@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <OutputType>WinExe</OutputType>
+    <IsPackable>false</IsPackable>
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <!-- Properties/AssemblyInfo.cs has these. -->
@@ -9,6 +10,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Include="Assets/*" CopyToOutputDirectory="PreserveNewest" />
-    <ProjectReference Include="../Localization/Rasyidf.Localization.csproj" />
+    <ProjectReference Include="../src/Rasyidf.Localization.Wpf/Rasyidf.Localization.Wpf.csproj" />
   </ItemGroup>
 </Project>
