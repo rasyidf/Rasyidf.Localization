@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The part of Rasyidf.Localization for XAML. -->
+  <PropertyGroup>
+    <RootNamespace>Rasyidf.Localization</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <ProjectReference Include="../Rasyidf.Localization/Rasyidf.Localization.csproj" />
+  </ItemGroup>
+</Project>

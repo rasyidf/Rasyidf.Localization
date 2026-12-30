@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Rasyidf.Localization/Rasyidf.Localization.csproj" />
+  <Project Path="src/Rasyidf.Localization.Avalonia/Rasyidf.Localization.Avalonia.csproj" />
+  <Project Path="tests/Rasyidf.Localization.Tests/Rasyidf.Localization.Tests.csproj" />
+</Solution>

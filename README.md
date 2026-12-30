@@ -3,6 +3,9 @@
 
 Fast and simple localization framework for wpf. allow dynamic loading and multiple language pack.
 
+> **Avalonia:** this branch also has a version for Avalonia and current .NET, in [src](src/README.md). The rest of this page is
+> about the WPF version.
+
 ## Getting Started
 
 ### Installation
