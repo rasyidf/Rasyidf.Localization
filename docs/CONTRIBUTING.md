@@ -1,17 +1,37 @@
 # Contributing
 
-When contributing to this repository, please first discuss the change you wish to make via issue,
-email, or any other method with the owners of this repository before making a change. 
+Bug reports, translations of the demo and pull requests are welcome. For anything larger than a fix, please open an
+[issue](https://github.com/rasyidf/Rasyidf.Localization/issues) first, so nobody works on something that does not fit. Everyone follows
+the [code of conduct](CODE_OF_CONDUCT.md).
 
-Please note we have a code of conduct, please follow it in all your interactions with the project.
+## Build and test
 
-## Pull Request Process
+You need the .NET 10 SDK. Everything builds on Windows, macOS and Linux:
 
-1. Ensure any install or build dependencies are removed before the end of the layer when doing a 
-   build.
-2. Update the README.md with details of changes to the interface, this includes new environment 
-   variables, exposed ports, useful file locations and container parameters.
-3. Increase the version numbers in any examples files and the README.md to the new version that this
-   Pull Request would represent. The versioning scheme we use is [SemVer](http://semver.org/).
-4. You may merge the Pull Request in once you have the sign-off of two other developers, or if you 
-   do not have permission to do that, you may request the second reviewer to merge it for you.
+```sh
+dotnet test Rasyidf.Localization.sln
+```
+
+The WPF, WinUI and Windows Forms parts only *run* on Windows. The tests for WPF use stand-ins for its classes, so they run everywhere.
+
+| Folder | Content |
+| --- | --- |
+| `src` | One project for each package |
+| `tests/Rasyidf.Localization.Tests` | Tests for the core and Avalonia |
+| `tests/Rasyidf.Localization.Wpf.Tests` | Tests for WPF |
+| `Demo.WPF` | A small WPF app with six languages |
+| `docs` | These pages |
+
+## Before a pull request
+
+1. Add a test for what you fix or add.
+2. Describe the change in `docs/changelog.md`.
+3. If it changes how the library is used, change the page about it too.
+
+## These pages
+
+They are Markdown, built with [MkDocs](https://www.mkdocs.org). To see them as you write:
+
+```sh
+uv run --no-project --with-requirements docs/requirements.txt mkdocs serve
+```

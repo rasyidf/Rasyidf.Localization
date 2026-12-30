@@ -7,7 +7,7 @@ reflection. It needs no reflection, so it also works in apps that are compiled a
 - `Rasyidf.Localization.Avalonia` and `Rasyidf.Localization.WinUI` add `{l:Tr}` for XAML.
 - `Rasyidf.Localization.WinForms` adds a `TextKey` property to controls and menu items.
 
-How to use them is in the [main README](../README.md).
+How to use them is in the [documentation](../docs/index.md).
 
 ## Not taken over from the WPF version
 
