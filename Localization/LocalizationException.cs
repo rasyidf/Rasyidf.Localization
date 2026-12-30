@@ -32,6 +32,10 @@ namespace Rasyidf.Localization
             LocalizationError = error;
         }
 
+        /// <summary>
+        /// Deprecated: .NET no longer serializes exceptions this way.
+        /// </summary>
+        [Obsolete("Deprecated: .NET no longer serializes exceptions this way.", DiagnosticId = "SYSLIB0051")]
         protected LocalizationException(SerializationInfo info, StreamingContext context) : base(info, context)
         {
         }

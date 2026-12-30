@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.Serialization;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace Rasyidf.Localization
@@ -272,7 +272,7 @@ namespace Rasyidf.Localization
 
         private static object ParseObject(Type type, string json)
         {
-            var instance = FormatterServices.GetUninitializedObject(type);
+            var instance = RuntimeHelpers.GetUninitializedObject(type);
 
             //The list is split into key/value pairs only, this means the split must be divisible by 2 to be valid JSON
             var elems = Split(json);

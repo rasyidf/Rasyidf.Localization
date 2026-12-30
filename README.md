@@ -3,12 +3,14 @@
 
 Fast and simple localization framework for wpf. allow dynamic loading and multiple language pack.
 
-> **Avalonia:** this branch also has a version for Avalonia and current .NET, in [src](src/README.md). The rest of this page is
+> **Avalonia:** this branch also has a version for Avalonia, in [src](src/README.md). The rest of this page is
 > about the WPF version.
 
 ## Getting Started
 
 ### Installation
+Version 0.6 needs .NET 10 on Windows. For .NET Framework 4.8, stay on 0.5.3.
+
 To use this framework. add nuget package:
 
 ```powershell
@@ -147,6 +149,9 @@ The Language Pack can be XML or JSON like below, put in the language folder:
 All Done :)
 
 ## What is new
+
+0.6.0
+* Moved from .NET Framework 4.8 to .NET 10.
 
 0.5.3
 * Add Localized String - thanks to [SKProCH](https://github.com/SKProCH)

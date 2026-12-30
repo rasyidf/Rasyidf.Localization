@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 
 namespace Rasyidf.Localization
@@ -23,17 +22,10 @@ namespace Rasyidf.Localization
         #endregion Fields
 
         #region Properties
-        // Assembly Directory
-        public static string AssemblyDirectory
-        {
-            get
-            {
-                string codeBase = Assembly.GetExecutingAssembly().CodeBase;
-                UriBuilder uri = new UriBuilder(codeBase);
-                string path = Uri.UnescapeDataString(uri.Path);
-                return Path.GetDirectoryName(path);
-            }
-        }
+        /// <summary>
+        /// The folder of the app, where the language packs are.
+        /// </summary>
+        public static string AssemblyDirectory => Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
 
         /// <summary>
         ///
@@ -135,7 +127,7 @@ namespace Rasyidf.Localization
 
             foreach (var t in files)
             {
-                var filepath = path + @"\" + t.Name;
+                var filepath = Path.Combine(path, t.Name);
 
                 StreamBase LanguagePackStream = t.Extension switch
                 {
